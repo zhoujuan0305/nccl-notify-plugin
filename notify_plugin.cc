@@ -205,7 +205,7 @@ NOTIFY_HIDDEN ncclResult_t notifyProfilerInit(void** context, uint64_t comm_id,
 
   ctx->configured = true;
   if (context) *context = ctx;
-  if (e_activation_mask) *e_activation_mask = ncclProfileColl | ncclProfileKernelCh;
+  if (e_activation_mask) *e_activation_mask = ncclProfileColl | ncclProfileProxyOp;
 
   NOTIFY_LOG_CTX(ctx, NCCL_LOG_INFO, NCCL_INIT,
                  "configured comm_id=%llu comm_name=%s rank=%d/%d agent_sock=%s%s",
@@ -244,7 +244,7 @@ NOTIFY_HIDDEN ncclResult_t notifyProfilerStartEvent(void* context, void** e_hand
       return ncclSuccess;
     }
     *e_handle = event;
-  } else if (e_descr->type == ncclProfileKernelCh) {
+  } else if (e_descr->type == ncclProfileProxyOp) {
     NotifyCollEvent* parent = reinterpret_cast<NotifyCollEvent*>(e_descr->parentObj);
     if (parent == nullptr || parent->type != ncclProfileColl) return ncclSuccess;
     if (parent->ctx == nullptr || parent->ctx->rank != 0) return ncclSuccess;

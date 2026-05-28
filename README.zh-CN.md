@@ -11,13 +11,13 @@
 ## 构建
 
 ```bash
-make -C plugins/profiler/notify
+make
 ```
 
 输出文件：
 
 ```text
-plugins/profiler/notify/libnccl-profiler-notify.so
+libnccl-profiler-notify.so
 ```
 
 ## 运行
@@ -25,13 +25,13 @@ plugins/profiler/notify/libnccl-profiler-notify.so
 `server.py`是一个用于本地测试的最小UDP服务器端实现。生产环境可以按需替换为自己的控制面入口。
 
 ```bash
-python3 plugins/profiler/notify/server.py --host 0.0.0.0 --port 19090
+python3 server.py --host 0.0.0.0 --port 19090
 ```
 
 启动本地agent，并让它转发到这个服务器端或你的控制面入口：
 
 ```bash
-python3 plugins/profiler/notify/agent.py \
+python3 agent.py \
   --sock /tmp/nccl-agent.sock \
   --server-host 127.0.0.1 \
   --server-port 19090
@@ -47,7 +47,7 @@ agent参数：
 运行NCCL前加载plugin：
 
 ```bash
-export LD_LIBRARY_PATH=$PWD/plugins/profiler/notify:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
 export NCCL_PROFILER_PLUGIN=notify
 export NCCL_NOTIFY_AGENT_SOCK=/tmp/nccl-agent.sock
 ```

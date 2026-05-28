@@ -2,7 +2,7 @@
 
 [中文版本](README.zh-CN.md)
 
-This profiler plugin notifies the control plane before a collective communication operation starts. 
+This profiler plugin notifies the control plane before a collective communication operation starts.
 
 ```text
 collective start notification -> profiler plugin -> local agent -> control plane
@@ -11,13 +11,13 @@ collective start notification -> profiler plugin -> local agent -> control plane
 ## Build
 
 ```bash
-make -C plugins/profiler/notify
+make
 ```
 
 The output is:
 
 ```text
-plugins/profiler/notify/libnccl-profiler-notify.so
+libnccl-profiler-notify.so
 ```
 
 ## Run
@@ -25,13 +25,13 @@ plugins/profiler/notify/libnccl-profiler-notify.so
 `server.py` is a minimal UDP server implementation for local testing. In production, replace it with your own control-plane endpoint as needed.
 
 ```bash
-python3 plugins/profiler/notify/server.py --host 0.0.0.0 --port 19090
+python3 server.py --host 0.0.0.0 --port 19090
 ```
 
 Start the local agent and point it at the server or your control-plane endpoint:
 
 ```bash
-python3 plugins/profiler/notify/agent.py \
+python3 agent.py \
   --sock /tmp/nccl-agent.sock \
   --server-host 127.0.0.1 \
   --server-port 19090
@@ -47,7 +47,7 @@ Agent arguments:
 Load the plugin before running NCCL:
 
 ```bash
-export LD_LIBRARY_PATH=$PWD/plugins/profiler/notify:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
 export NCCL_PROFILER_PLUGIN=notify
 export NCCL_NOTIFY_AGENT_SOCK=/tmp/nccl-agent.sock
 ```
